@@ -1,56 +1,113 @@
-<div align="center">
+<p align="center"><img src="build/icon.png" width="96" height="96" alt="Cardfall"></p>
 
-<img src="build/icon.png" width="96" alt="Icône de Cardfall">
+[English](README.md) · **Français** · [Español](README.es.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [Italiano](README.it.md)
+
+<div align="center">
 
 # Cardfall
 
-**Un idler de cartes à collectionner Steam, calme et sécurisé, pour Windows.**
-Connecte-toi avec un code QR, laisse tes jeux « tourner » et regarde les cartes tomber.
+**Un idler de cartes à collectionner Steam, calme et sûr, pour Windows.**
+Connectez-vous avec un code QR, laissez vos jeux « tourner » et regardez les cartes tomber.
 
 [![CI](https://github.com/blgymtr/cardfall/actions/workflows/ci.yml/badge.svg)](https://github.com/blgymtr/cardfall/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/blgymtr/cardfall)](https://github.com/blgymtr/cardfall/releases/latest)
 [![Licence : MIT](https://img.shields.io/badge/licence-MIT-green.svg)](LICENSE)
 
-[English](README.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [Italiano](README.it.md) · **Français** · [Español](README.es.md)
+<img src="docs/screenshots/app-dark.png" alt="Fenêtre principale de Cardfall (données de démonstration)" width="860">
 
-<img src="docs/screenshots/app-dark.png" alt="Fenêtre principale de Cardfall (données de démo)" width="860">
+<sub>Les captures d'écran utilisent des données de démonstration intégrées.</sub>
 
 </div>
 
 ## Téléchargement
 
-Télécharge l'installateur depuis la [dernière version](https://github.com/blgymtr/cardfall/releases/latest) (`Cardfall-Setup-<version>.exe`, Windows 10/11, 64 bits).
-L'installateur **n'est pas signé** : Windows SmartScreen peut afficher un avertissement au premier lancement (Informations complémentaires → Exécuter quand même). La somme SHA-256 figure dans la release.
+Téléchargez l'installateur depuis la [dernière version](https://github.com/blgymtr/cardfall/releases/latest)
+(`Cardfall-Setup-<version>.exe`, Windows 10/11, 64 bits). L'installateur **n'est pas signé numériquement**, donc Windows SmartScreen
+peut vous avertir au premier lancement (Informations complémentaires → Exécuter quand même). Si vous le souhaitez, comparez la somme SHA-256 indiquée dans la release.
 
 ## Fonctions
 
-- **Connexion par QR.** Ton mot de passe Steam n'est jamais saisi ni stocké.
-- **Exécution intelligente.** Les jeux sous 2 heures ensemble (jusqu'à 32), puis un par un. Ou de 1 à 32 jeux fixes.
-- **Jeux bloqués rétrogradés.** Un jeu au-delà de 2 heures qui ne donne plus de cartes passe en fin de file après la durée choisie.
-- **Contrôle total.** Pause et reprise, jeu suivant, lancement immédiat d'un jeu, jeux masqués.
-- **Infos de jeu toujours à jour.** Visuel de chaque jeu (avec repli sur l'image actuelle de la boutique), description, genres, développeur et date de sortie au clic. Images et infos sont actualisées en arrière-plan tous les 7 jours.
-- **Chiffres et statistiques en direct :** temps d'exécution, cartes restantes, file, cartes obtenues, jeux lancés, jeux avec et sans drops, graphique sur 14 jours, valeur estimée d'après le Marché Steam.
-- **Démarrage avec Windows** (masqué, attend la phrase secrète) et **mode zone de notification**.
-- **Six langues** (English, Deutsch, Türkçe, Italiano, Français, Español), thème clair et sombre.
-- **Données et confidentialité :** session actuelle, effacement du journal, de l'historique et du cache, réinitialisation des statistiques, déconnexion complète du compte et suppression définitive (les fichiers sont d'abord écrasés par des données aléatoires).
+- **Connexion par QR.** Votre mot de passe Steam n'est jamais saisi ni enregistré par Cardfall.
+- **Idling intelligent.** Les jeux de moins de 2 heures tournent ensemble (jusqu'à 32), puis un par un. Un nombre fixe de 1 à 32 jeux est aussi possible.
+- **Les jeux bloqués sont rétrogradés.** Un jeu de plus de 2 heures qui ne fait plus tomber de cartes passe en fin de file après un délai de votre choix.
+- **Contrôle total.** Pause et reprise, passage au jeu suivant, lancement immédiat d'un jeu précis, masquage de jeux de la file.
+- **Infos de jeu toujours à jour.** Chaque jeu affiche son illustration, avec un repli sur l'image actuelle de la boutique quand l'URL classique manque. Cliquez sur un jeu pour sa description, ses genres, son développeur et sa date de sortie. Images et infos sont mises en cache et actualisées en arrière-plan tous les 7 jours.
+- **Chiffres et statistiques en direct.** Temps de fonctionnement (session et total), cartes restantes, taille de la file, cartes tombées, jeux lancés, jeux avec et sans cartes, un graphique sur 14 jours, les meilleurs jeux, les dernières cartes et une valeur estimée d'après le Marché Steam (nette de la commission de Steam).
+- **Bouton d'actualisation** et actualisation automatique qui relit vos badges et compte les nouvelles cartes.
+- **Bon voisin de Steam.** Si vous lancez un jeu ailleurs sur votre compte, Cardfall attend et reprend quand il est libre.
+- **Démarrage avec Windows** (masqué, attend votre phrase secrète) et **mode zone de notification** : fermer la fenêtre pendant l'idling le laisse tourner et verrouille l'interface.
+- **Six langues** : English, Deutsch, Türkçe, Italiano, Français, Español. Thème clair et sombre.
+- **Outils de données et de confidentialité.** Voir la session en cours, effacer le journal d'activité, supprimer l'historique des cartes, vider le cache, réinitialiser les statistiques, se déconnecter, se déconnecter complètement (supprime toutes les données du compte) ou tout supprimer. Les suppressions écrasent d'abord les fichiers avec des données aléatoires.
 
 ## Sécurité
 
-Coffre chiffré (AES-256-GCM, scrypt N=2^17 + Windows DPAPI), phrase secrète d'au moins 10 caractères, tentatives limitées (coffre supprimé après 10 échecs), verrouillage automatique avec effacement de la clé en mémoire, données locales chiffrées, interface isolée sans accès à Internet (CSP stricte, sandbox, IPC limitée), réseau uniquement vers des adresses Steam autorisées, Electron durci, aucune télémétrie. Détails dans la [politique de sécurité](SECURITY.md) et le [README anglais](README.md#security).
+| Mesure | Détails |
+|---|---|
+| Pas de mot de passe, un QR à la place | Votre mot de passe Steam n'entre jamais dans l'application |
+| Coffre chiffré | La clé de renouvellement Steam est chiffrée en AES-256-GCM avec une clé dérivée de votre phrase secrète (scrypt, N=2^17) et enveloppée avec Windows DPAPI. Les anciens coffres sont mis à niveau automatiquement |
+| Politique de phrase secrète | Au moins 10 caractères ; les phrases courantes et triviales sont refusées |
+| Limite d'essais | Délai croissant dès le 2e essai raté, le coffre est supprimé après 10. Le compteur vit dans le fichier du coffre |
+| Verrouillage automatique | À l'inactivité, au verrouillage de Windows, à la mise en veille, en option à la réduction et au masquage dans la zone de notification. L'idling continue pendant le verrouillage |
+| Les clés quittent la mémoire au verrouillage | La clé de chiffrement est effacée au verrouillage et dérivée à nouveau au déverrouillage |
+| Rien ne fuit pendant le verrouillage | L'interface verrouillée ne reçoit ni liste de jeux ni données de compte |
+| Données locales scellées | Les réglages, statistiques et historique sont chiffrés avec Windows DPAPI |
+| Interface isolée | `contextIsolation`, bac à sable, pas de Node, CSP stricte avec `connect-src 'none'` et Trusted Types, l'interface ne peut pas atteindre Internet |
+| IPC étroite et limitée en débit | Seuls les appels validés venant de la propre page de l'application sont acceptés, 50 par seconde au maximum |
+| Liste d'autorisation réseau | Uniquement `steamcommunity.com`, `store.steampowered.com`, `api.steampowered.com` et le CDN d'images de Steam en HTTPS, avec vérification TLS forcée |
+| Electron durci | `RunAsNode` et `--inspect` désactivés, chargement depuis asar uniquement, contrôle d'intégrité d'asar, aucune permission, aucune webview |
+| Blocage optionnel de la capture d'écran | La fenêtre peut être masquée des captures d'écran et du partage d'écran |
+| Suppression définitive | Les fichiers sont écrasés avec des données aléatoires avant d'être supprimés |
+| Chaîne d'approvisionnement | Dépendances auditées (0 vulnérabilité connue en production), Dependabot, builds de release avec attestation de provenance |
+| Privé | Pas de télémétrie, pas de publicité, pas de vérification de mise à jour, aucun port ouvert |
+
+Lisez la [politique de sécurité](SECURITY.md) pour le modèle de menaces et la façon de signaler un problème.
 
 ## Pour commencer
 
-1. Installe et lance Cardfall.
-2. Choisis une phrase secrète : elle protège la session Steam enregistrée sur cet ordinateur.
-3. Dans l'application Steam de ton téléphone, ouvre **Steam Guard**, scanne le code QR affiché par Cardfall et valide.
+1. Installez et lancez Cardfall.
+2. Choisissez une phrase secrète. Elle protège votre session Steam enregistrée sur cet ordinateur.
+3. Dans l'application Steam de votre téléphone, ouvrez **Steam Guard**, scannez le code QR affiché par Cardfall, puis validez.
+4. Cardfall lit vos badges et démarre l'idling. C'est tout.
+
+<details>
+<summary>Plus de captures d'écran</summary>
+
+<img src="docs/screenshots/app-light.png" alt="Thème clair" width="720">
+<img src="docs/screenshots/stats.png" alt="Statistiques" width="720">
+<img src="docs/screenshots/gameinfo.png" alt="Infos du jeu" width="720">
+<img src="docs/screenshots/login.png" alt="Connexion par QR" width="720">
+<img src="docs/screenshots/settings.png" alt="Réglages" width="720">
+
+</details>
 
 ## À savoir
 
-Steam ne distribue pas de cartes avant environ **2 heures** de jeu. Les drops sont aléatoires et décidés par Steam. Si tu lances un jeu ailleurs avec le même compte, Cardfall attend. Les valeurs estimées sont indicatives. Tes données sont dans `%APPDATA%\Cardfall` et se gèrent dans **Paramètres → Données et confidentialité**.
+- Steam ne donne pas de cartes pour un jeu avant environ **2 heures** de temps de jeu. Les nouveaux jeux commencent donc à en donner plus tard.
+- Les cartes tombent au hasard et c'est Steam qui décide. Cardfall maintient vos jeux « en cours », il ne contrôle pas le moment où une carte apparaît.
+- Si vous lancez un jeu sur le même PC, Steam demande d'arrêter l'autre session. Cardfall le détecte et attend.
+- Les valeurs estimées proviennent des annonces actuelles du Marché Steam et ne sont qu'un ordre de grandeur. Les prix sont récupérés lentement car le Marché limite le débit des requêtes.
+- Vos données se trouvent dans `%APPDATA%\Cardfall`. **Réglages → Données et confidentialité** permet de les gérer et de les supprimer.
+- Écraser avant de supprimer est un effort au mieux : sur les SSD, le nivellement d'usure peut conserver d'anciens blocs. La clé Steam est de toute façon toujours stockée chiffrée.
 
 ## Avertissement
 
-Cardfall est un projet de loisir indépendant, non affilié à Valve Corporation. Tu l'utilises à tes risques et tu es responsable du respect de l'Accord de souscription Steam.
+Cardfall est un projet amateur indépendant. Il n'est ni affilié à Valve Corporation, ni approuvé ou parrainé par elle.
+Steam et le logo Steam sont des marques de Valve Corporation. Faire tourner des jeux pour collecter des cartes à collectionner est une pratique courante,
+mais vous utilisez ce logiciel à vos propres risques et vous êtes responsable du respect de l'Accord de souscription Steam.
+
+## Développement
+
+```bash
+npm install        # electron's postinstall may need: node node_modules/electron/install.js
+npm run demo       # open the UI with fake data, no Steam connection
+npm test           # unit tests
+npm run dist       # build release/Cardfall-Setup-<version>.exe
+```
+
+Organisation du code : `src/main` (coffre, session Steam, moteur d'idling, sécurité), `src/preload` (pont IPC),
+`src/renderer` (interface ; les traductions sont dans `i18n.js` et `i18n-more.js`). Ajouter une langue revient à y ajouter une colonne ;
+un test vérifie que chaque clé existe dans toutes les langues avec les mêmes paramètres substituables.
+Les issues et pull requests sont les bienvenues.
 
 ## Licence
 

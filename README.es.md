@@ -1,6 +1,8 @@
-<div align="center">
+<p align="center"><img src="build/icon.png" width="96" height="96" alt="Cardfall"></p>
 
-<img src="build/icon.png" width="96" alt="Icono de Cardfall">
+[English](README.md) · [Français](README.fr.md) · **Español** · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [Italiano](README.it.md)
+
+<div align="center">
 
 # Cardfall
 
@@ -11,46 +13,101 @@ Inicia sesión con un código QR, deja que tus juegos «jueguen» y mira cómo c
 [![Release](https://img.shields.io/github/v/release/blgymtr/cardfall)](https://github.com/blgymtr/cardfall/releases/latest)
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-green.svg)](LICENSE)
 
-[English](README.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [Italiano](README.it.md) · [Français](README.fr.md) · **Español**
-
 <img src="docs/screenshots/app-dark.png" alt="Ventana principal de Cardfall (datos de demostración)" width="860">
+
+<sub>Las capturas usan datos de demostración integrados.</sub>
 
 </div>
 
 ## Descarga
 
-Descarga el instalador de la [última versión](https://github.com/blgymtr/cardfall/releases/latest) (`Cardfall-Setup-<versión>.exe`, Windows 10/11, 64 bits).
-El instalador **no está firmado**: Windows SmartScreen puede avisar en el primer arranque (Más información → Ejecutar de todas formas). La suma SHA-256 está en la release.
+Descarga el instalador de la [última versión](https://github.com/blgymtr/cardfall/releases/latest)
+(`Cardfall-Setup-<versión>.exe`, Windows 10/11, 64 bits). El instalador **no está firmado digitalmente**, así que Windows SmartScreen
+puede avisar en el primer arranque (Más información → Ejecutar de todas formas). Si quieres, compara la suma SHA-256 indicada en la release.
 
 ## Funciones
 
-- **Inicio de sesión con QR.** Tu contraseña de Steam nunca se introduce ni se guarda.
-- **Ejecución inteligente.** Los juegos de menos de 2 horas juntos (hasta 32) y luego de uno en uno. O de 1 a 32 juegos fijos.
-- **Juegos atascados relegados.** Un juego de más de 2 horas que deja de dar cartas pasa al final de la cola tras el tiempo que elijas.
-- **Control total.** Pausar y reanudar, siguiente juego, iniciar un juego al instante, ocultar juegos.
-- **Información de juegos siempre al día.** Imagen de cada juego (con alternativa a la imagen actual de la tienda), descripción, géneros, desarrollador y fecha de lanzamiento al hacer clic. Imágenes e información se actualizan en segundo plano cada 7 días.
-- **Cifras y estadísticas en vivo:** tiempo en marcha, cartas por caer, cola, cartas caídas, juegos iniciados, juegos con y sin cartas, gráfico de 14 días, valor estimado según el Mercado de Steam.
-- **Inicio con Windows** (oculto, espera tu frase de contraseña) y **modo bandeja**.
-- **Seis idiomas** (English, Deutsch, Türkçe, Italiano, Français, Español), tema claro y oscuro.
-- **Datos y privacidad:** sesión actual, borrado del registro, del historial y de la caché, restablecer estadísticas, cerrar sesión por completo y eliminación permanente (los archivos se sobrescriben primero con datos aleatorios).
+- **Inicio de sesión con QR.** Tu contraseña de Steam nunca se escribe ni se guarda en Cardfall.
+- **Idling inteligente.** Los juegos de menos de 2 horas se ejecutan juntos (hasta 32) y después de uno en uno. También se pueden fijar de 1 a 32 juegos.
+- **Los juegos atascados se relegan.** Un juego de más de 2 horas que deja de dar cartas pasa al final de la cola tras el tiempo que elijas.
+- **Control total.** Pausar y reanudar, saltar al siguiente juego, ejecutar ahora un juego concreto, ocultar juegos de la cola.
+- **Información de juegos siempre al día.** Cada juego muestra su imagen, con una alternativa a la imagen actual de la tienda cuando falta la URL clásica. Haz clic en un juego para ver su descripción, géneros, desarrollador y fecha de lanzamiento. Las imágenes y la información se guardan en caché y se actualizan en segundo plano cada 7 días.
+- **Cifras y estadísticas en vivo.** Tiempo en marcha (sesión y total), cartas restantes, tamaño de la cola, cartas caídas, juegos iniciados, juegos con y sin cartas, un gráfico de 14 días, los mejores juegos, las últimas cartas y un valor estimado según el Mercado de Steam (neto de la comisión de Steam).
+- **Botón de actualizar** y actualización automática que vuelve a leer tus insignias y cuenta las cartas nuevas.
+- **Se lleva bien con Steam.** Si inicias un juego en otro sitio con tu cuenta, Cardfall espera y se reanuda cuando queda libre.
+- **Inicio con Windows** (oculto, espera tu frase de contraseña) y **modo bandeja**: al cerrar la ventana durante el idling, sigue funcionando y bloquea la interfaz.
+- **Seis idiomas**: English, Deutsch, Türkçe, Italiano, Français, Español. Tema claro y oscuro.
+- **Herramientas de datos y privacidad.** Ver la sesión actual, borrar el registro de actividad, eliminar el historial de cartas, vaciar la caché, restablecer estadísticas, cerrar sesión, cerrar sesión por completo (elimina todos los datos de la cuenta) o eliminarlo todo. Al eliminar, los archivos se sobrescriben primero con datos aleatorios.
 
 ## Seguridad
 
-Caja fuerte cifrada (AES-256-GCM, scrypt N=2^17 + Windows DPAPI), frase de contraseña de al menos 10 caracteres, intentos limitados (la caja fuerte se elimina tras 10 fallos), bloqueo automático con la clave borrada de la memoria, datos locales cifrados, interfaz aislada sin acceso a Internet (CSP estricta, sandbox, IPC limitada), red solo hacia direcciones de Steam permitidas, Electron reforzado, sin telemetría. Detalles en la [política de seguridad](SECURITY.md) y en el [README en inglés](README.md#security).
+| Medida | Detalles |
+|---|---|
+| Sin contraseña, QR en su lugar | Tu contraseña de Steam nunca entra en la aplicación |
+| Caja fuerte cifrada | La clave de renovación de Steam se cifra con AES-256-GCM usando una clave derivada de tu frase de contraseña (scrypt, N=2^17) y envuelta con Windows DPAPI. Las cajas fuertes antiguas se actualizan automáticamente |
+| Política de frase de contraseña | Al menos 10 caracteres; se rechazan las frases comunes y triviales |
+| Límite de intentos | Retardo creciente desde el 2.º intento fallido; la caja fuerte se elimina tras 10. El contador vive dentro del archivo de la caja fuerte |
+| Bloqueo automático | Por inactividad, al bloquear Windows, al suspender, opcionalmente al minimizar y al ocultarse en la bandeja. El idling continúa mientras está bloqueado |
+| Las claves salen de la memoria al bloquear | La clave de cifrado se borra al bloquear y se vuelve a derivar al desbloquear |
+| Nada se filtra mientras está bloqueado | La interfaz bloqueada no recibe lista de juegos ni datos de la cuenta |
+| Datos locales sellados | Los ajustes, estadísticas e historial se cifran con Windows DPAPI |
+| Interfaz aislada | `contextIsolation`, sandbox, sin Node, CSP estricta con `connect-src 'none'` y Trusted Types; la interfaz no puede llegar a Internet |
+| IPC estrecha y con límite de frecuencia | Solo se aceptan llamadas validadas desde la propia página de la aplicación, como máximo 50 por segundo |
+| Lista de red permitida | Solo `steamcommunity.com`, `store.steampowered.com`, `api.steampowered.com` y la CDN de imágenes de Steam por HTTPS, con verificación TLS forzada |
+| Electron reforzado | `RunAsNode` y `--inspect` desactivados, carga solo desde asar, comprobación de integridad de asar, sin permisos, sin webviews |
+| Bloqueo opcional de captura de pantalla | La ventana puede ocultarse de capturas de pantalla y de compartir pantalla |
+| Eliminación permanente | Los archivos se sobrescriben con datos aleatorios antes de eliminarse |
+| Cadena de suministro | Dependencias auditadas (0 vulnerabilidades conocidas en producción), Dependabot, compilaciones de release con atestación de procedencia |
+| Privado | Sin telemetría, sin anuncios, sin avisos de actualización, sin puertos abiertos |
+
+Lee la [política de seguridad](SECURITY.md) para el modelo de amenazas y cómo informar de un problema.
 
 ## Primeros pasos
 
 1. Instala y abre Cardfall.
-2. Elige una frase de contraseña: protege la sesión de Steam guardada en este equipo.
+2. Elige una frase de contraseña. Protege tu sesión de Steam guardada en este equipo.
 3. En la aplicación de Steam de tu teléfono abre **Steam Guard**, escanea el código QR que muestra Cardfall y confirma.
+4. Cardfall lee tus insignias y empieza el idling. Eso es todo.
+
+<details>
+<summary>Más capturas de pantalla</summary>
+
+<img src="docs/screenshots/app-light.png" alt="Tema claro" width="720">
+<img src="docs/screenshots/stats.png" alt="Estadísticas" width="720">
+<img src="docs/screenshots/gameinfo.png" alt="Información del juego" width="720">
+<img src="docs/screenshots/login.png" alt="Inicio de sesión con QR" width="720">
+<img src="docs/screenshots/settings.png" alt="Ajustes" width="720">
+
+</details>
 
 ## Conviene saber
 
-Steam no da cartas antes de unas **2 horas** de juego. Las cartas caen al azar y las decide Steam. Si inicias un juego en otro sitio con la misma cuenta, Cardfall espera. Los valores estimados son orientativos. Tus datos están en `%APPDATA%\Cardfall` y se gestionan en **Ajustes → Datos y privacidad**.
+- Steam no da cartas por un juego antes de unas **2 horas** de tiempo de juego. Por eso los juegos nuevos empiezan a dar cartas más tarde.
+- Las cartas caen al azar y las decide Steam. Cardfall mantiene tus juegos «en partida», pero no controla cuándo aparece una carta.
+- Si inicias un juego en el mismo PC, Steam pide detener la otra sesión. Cardfall lo detecta y espera.
+- Los valores estimados provienen de los anuncios actuales del Mercado de Steam y son solo una guía aproximada. Los precios se obtienen despacio porque el Mercado limita la frecuencia de las peticiones.
+- Tus datos están en `%APPDATA%\Cardfall`. **Ajustes → Datos y privacidad** los gestiona y los elimina.
+- Sobrescribir antes de eliminar es un esfuerzo razonable: en los SSD, la nivelación de desgaste puede conservar bloques antiguos. La clave de Steam se guarda siempre cifrada de todos modos.
 
 ## Aviso
 
-Cardfall es un proyecto de aficionado independiente, sin relación con Valve Corporation. Lo usas bajo tu responsabilidad y eres responsable de cumplir el Acuerdo de suscriptor de Steam.
+Cardfall es un proyecto de aficionado independiente. No está afiliado, respaldado ni patrocinado por Valve Corporation.
+Steam y el logotipo de Steam son marcas comerciales de Valve Corporation. Hacer idling de juegos para recoger cartas coleccionables es una práctica común,
+pero usas este software bajo tu propia responsabilidad y eres responsable de cumplir el Acuerdo de suscriptor de Steam.
+
+## Desarrollo
+
+```bash
+npm install        # electron's postinstall may need: node node_modules/electron/install.js
+npm run demo       # open the UI with fake data, no Steam connection
+npm test           # unit tests
+npm run dist       # build release/Cardfall-Setup-<version>.exe
+```
+
+Estructura del código: `src/main` (caja fuerte, sesión de Steam, motor de idling, seguridad), `src/preload` (puente IPC),
+`src/renderer` (interfaz; las traducciones están en `i18n.js` y `i18n-more.js`). Añadir un idioma significa añadir una columna allí;
+una prueba comprueba que cada clave exista en todos los idiomas con los mismos marcadores de posición.
+Se agradecen issues y pull requests.
 
 ## Licencia
 

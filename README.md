@@ -1,6 +1,8 @@
-<div align="center">
+<p align="center"><img src="build/icon.png" width="96" height="96" alt="Cardfall"></p>
 
-<img src="build/icon.png" width="96" alt="Cardfall icon">
+**English** · [Français](README.fr.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [Italiano](README.it.md)
+
+<div align="center">
 
 # Cardfall
 
@@ -10,8 +12,6 @@ Sign in with a QR code, let your games "play", watch the cards drop.
 [![CI](https://github.com/blgymtr/cardfall/actions/workflows/ci.yml/badge.svg)](https://github.com/blgymtr/cardfall/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/blgymtr/cardfall)](https://github.com/blgymtr/cardfall/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-
-**English** · [Deutsch](README.de.md) · [Türkçe](README.tr.md) · [Italiano](README.it.md) · [Français](README.fr.md) · [Español](README.es.md)
 
 <img src="docs/screenshots/app-dark.png" alt="Cardfall main window (demo data)" width="860">
 

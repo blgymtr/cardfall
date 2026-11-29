@@ -1,6 +1,8 @@
-<div align="center">
+<p align="center"><img src="build/icon.png" width="96" height="96" alt="Cardfall"></p>
 
-<img src="build/icon.png" width="96" alt="Cardfall simgesi">
+[English](README.md) · [Français](README.fr.md) · [Español](README.es.md) · [Deutsch](README.de.md) · **Türkçe** · [Italiano](README.it.md)
+
+<div align="center">
 
 # Cardfall
 
@@ -10,8 +12,6 @@ QR kodla giriş yap, oyunların "oynuyor" görünsün, kartların düşüşünü
 [![CI](https://github.com/blgymtr/cardfall/actions/workflows/ci.yml/badge.svg)](https://github.com/blgymtr/cardfall/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/blgymtr/cardfall)](https://github.com/blgymtr/cardfall/releases/latest)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-green.svg)](LICENSE)
-
-[English](README.md) · [Deutsch](README.de.md) · **Türkçe** · [Italiano](README.it.md) · [Français](README.fr.md) · [Español](README.es.md)
 
 <img src="docs/screenshots/app-dark.png" alt="Cardfall ana penceresi (demo verisi)" width="860">
 
