@@ -19,6 +19,47 @@ Connectez-vous avec un code QR, laissez vos jeux « tourner » et regardez les c
 
 </div>
 
+## Pourquoi ce projet
+
+Les cartes à échanger Steam ne tombent que pendant qu'un jeu est lancé, et un jeu demande en général quelques heures de jeu avant la première carte. Pour collecter les cartes d'une grande bibliothèque, il faut donc garder de nombreux jeux « en cours » pendant longtemps. Un outil qui fait cela a besoin d'une session Steam ; la vraie question est donc comment cette session est ouverte et stockée. Cardfall en propose une version simple et calme : connexion par QR code au lieu d'un mot de passe, clé de session dans un coffre chiffré, et un affichage clair de ce qui tourne et de ce qui est tombé.
+
+## À quoi ça sert
+
+- **Les joueurs à grande bibliothèque** qui veulent leurs cartes sans lancer chaque jeu à la main.
+- **Ceux qui tiennent à la sécurité du compte :** connexion par QR code, coffre chiffré, verrouillage automatique et aucune télémétrie.
+- **Ceux qui aiment les chiffres :** historique des cartes, graphique sur 14 jours, meilleurs jeux et valeur estimée sur le marché.
+- **Les machines toujours allumées :** démarrage avec Windows, mode zone de notification et actualisation automatique des badges.
+- **Les non-anglophones :** l'interface existe en six langues.
+- **Les développeurs** curieux de voir comment est construite une application Electron durcie (interface isolée, CSP stricte, réseau en liste blanche).
+
+## Captures d'écran
+
+![Écran de connexion par QR code](docs/screenshots/login.png)
+
+*Connexion par QR code : scannez le code avec l'application Steam du téléphone et validez ; le mot de passe n'est jamais saisi dans Cardfall.*
+
+![Fenêtre de statistiques avec un graphique sur 14 jours](docs/screenshots/stats.png)
+
+*La fenêtre de statistiques : cartes tombées, temps d'exécution, graphique sur 14 jours et jeux ayant donné le plus de cartes.*
+
+![Fenêtre d'infos sur un jeu](docs/screenshots/gameinfo.png)
+
+*Un clic sur un jeu affiche ses détails et permet de le lancer tout de suite ou de le masquer de la file.*
+
+<sub>Toutes les captures utilisent les données de démonstration intégrées et des jeux fictifs.</sub>
+
+## Comment l'améliorer
+
+Pistes pour la suite, sans promesse ni calendrier :
+
+- **Autres plateformes :** le coffre s'appuie sur Windows DPAPI et seul un installeur Windows est produit ; utiliser le trousseau du système sous macOS et Linux ouvrirait la voie à d'autres versions.
+- **Versions signées :** signer l'installeur supprimerait l'avertissement SmartScreen au premier lancement.
+- **Tests d'interface et de bout en bout :** les tests unitaires couvrent le coffre, le stockage, le moteur, les badges, les prix et les traductions ; l'interface et la connexion Steam sont surtout vérifiées à la main via le mode démo.
+- **Export des statistiques :** enregistrer l'historique des cartes et les statistiques en CSV ou JSON pour vos propres analyses.
+- **Notifications :** une notification de bureau facultative, purement locale, quand une carte tombe.
+- **Accessibilité :** un passage en revue de la navigation au clavier, des étiquettes pour lecteurs d'écran et des contrastes, car l'interface n'a aujourd'hui que quelques attributs ARIA.
+- **Plus de langues :** les traductions tiennent dans deux fichiers ; ajouter une langue revient surtout à fournir une colonne de texte de plus.
+
 ## Téléchargement
 
 Téléchargez l'installateur depuis la [dernière version](https://github.com/blgymtr/cardfall/releases/latest)

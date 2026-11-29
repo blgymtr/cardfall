@@ -19,6 +19,47 @@ Sign in with a QR code, let your games "play", watch the cards drop.
 
 </div>
 
+## Why it exists
+
+Steam trading cards only drop while a game is running, and a game usually needs a couple of hours of play before its first drop. Collecting cards across a large library therefore means keeping many games "in game" for a long time. Any tool that does this needs access to a Steam session, so the main question is how that session is signed in and stored. Cardfall is a small, calm take on the idea: it signs in with a QR code instead of a password, keeps the session key in an encrypted vault, and shows clearly what is running and what has dropped.
+
+## What it is good for
+
+- **Players with big libraries** who want trading cards without launching every game by hand.
+- **People who care about account safety:** QR sign-in, an encrypted vault, auto-lock and no telemetry.
+- **Anyone who likes numbers:** drop history, a 14-day chart, top games and an estimated Market value.
+- **Machines that stay on:** start with Windows, tray mode and automatic refresh of your badges.
+- **Non-English speakers:** the interface comes in six languages.
+- **Developers** who want to see how a hardened Electron app is put together (isolated UI, strict CSP, allow-listed network).
+
+## Screenshots
+
+![QR sign-in screen](docs/screenshots/login.png)
+
+*QR sign-in: scan the code with the Steam app on your phone and approve; the password is never typed into Cardfall.*
+
+![Statistics window with a 14-day chart](docs/screenshots/stats.png)
+
+*The statistics window: cards dropped, running time, a 14-day chart and the games with the most cards.*
+
+![Game info dialog](docs/screenshots/gameinfo.png)
+
+*Clicking a game shows its details and lets you run it now or hide it from the queue.*
+
+<sub>All screenshots use the built-in demo data and fictional games.</sub>
+
+## How it could be improved
+
+Ideas for future work, not promises or a schedule:
+
+- **Other platforms:** the vault relies on Windows DPAPI and only a Windows installer is built; using the system keychain on macOS and Linux would open the door to more builds.
+- **Signed releases:** code-signing the installer would remove the SmartScreen warning on first run.
+- **UI and end-to-end tests:** the unit tests cover the vault, store, farming engine, badges, prices and translations; the interface and the Steam sign-in flow are mostly checked by hand through demo mode.
+- **Export of statistics:** let you save the drop history and statistics as CSV or JSON for your own analysis.
+- **Notifications:** an optional, purely local desktop notification when a card drops.
+- **Accessibility:** a pass over keyboard navigation, screen-reader labels and contrast, since the interface has only a few ARIA attributes today.
+- **More languages:** translations live in two files, so adding a language is mostly a matter of supplying one more column of text.
+
 ## Download
 
 Get the installer from the [latest release](https://github.com/blgymtr/cardfall/releases/latest)

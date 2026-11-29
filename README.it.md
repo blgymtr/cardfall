@@ -19,6 +19,47 @@ Accedi con un codice QR, lascia che i tuoi giochi «girino» e guarda cadere le 
 
 </div>
 
+## Perché esiste
+
+Le figurine collezionabili di Steam cadono solo mentre un gioco è in esecuzione, e un gioco richiede di solito un paio d'ore di gioco prima della prima figurina. Raccoglierle da una libreria grande significa quindi tenere molti giochi «in gioco» per molto tempo. Uno strumento che lo fa ha bisogno di una sessione Steam, perciò la questione principale è come quella sessione viene aperta e conservata. Cardfall ne offre una versione piccola e tranquilla: accesso con codice QR invece della password, chiave di sessione in un caveau cifrato e un quadro chiaro di ciò che gira e di ciò che è caduto.
+
+## A cosa serve
+
+- **Chi ha librerie grandi** e vuole le figurine senza avviare ogni gioco a mano.
+- **Chi tiene alla sicurezza dell'account:** accesso con QR, caveau cifrato, blocco automatico e nessuna telemetria.
+- **Chi ama i numeri:** cronologia delle figurine, grafico di 14 giorni, giochi migliori e valore stimato sul Mercato.
+- **Computer sempre accesi:** avvio con Windows, modalità area di notifica e aggiornamento automatico dei badge.
+- **Chi non parla inglese:** l'interfaccia è disponibile in sei lingue.
+- **Sviluppatori** curiosi di vedere come è fatta un'app Electron rinforzata (interfaccia isolata, CSP rigorosa, rete con elenco consentito).
+
+## Schermate
+
+![Schermata di accesso con QR](docs/screenshots/login.png)
+
+*Accesso con QR: inquadra il codice con l'app Steam sul telefono e conferma; la password non viene mai digitata in Cardfall.*
+
+![Finestra delle statistiche con grafico di 14 giorni](docs/screenshots/stats.png)
+
+*La finestra delle statistiche: figurine cadute, tempo di esecuzione, grafico di 14 giorni e giochi con più figurine.*
+
+![Finestra con le informazioni su un gioco](docs/screenshots/gameinfo.png)
+
+*Cliccando su un gioco si vedono i dettagli e si può avviarlo subito o nasconderlo dalla coda.*
+
+<sub>Tutte le schermate usano i dati dimostrativi integrati e giochi fittizi.</sub>
+
+## Come si potrebbe migliorare
+
+Idee per il futuro, senza promesse né scadenze:
+
+- **Altre piattaforme:** il caveau si appoggia a Windows DPAPI e viene prodotto solo un installer per Windows; usare il portachiavi di sistema su macOS e Linux aprirebbe la strada ad altre versioni.
+- **Versioni firmate:** firmare l'installer eliminerebbe l'avviso SmartScreen al primo avvio.
+- **Test di interfaccia e end-to-end:** i test unitari coprono caveau, archivio, motore, badge, prezzi e traduzioni; l'interfaccia e l'accesso a Steam sono verificati soprattutto a mano con la modalità demo.
+- **Esportazione delle statistiche:** salvare cronologia e statistiche in CSV o JSON per analisi personali.
+- **Notifiche:** una notifica desktop facoltativa e solo locale quando cade una figurina.
+- **Accessibilità:** una revisione di navigazione da tastiera, etichette per lettori di schermo e contrasto, dato che oggi l'interfaccia ha pochi attributi ARIA.
+- **Più lingue:** le traduzioni stanno in due file, quindi aggiungere una lingua significa soprattutto fornire una colonna di testo in più.
+
 ## Download
 
 Scarica il programma di installazione dall'[ultima versione](https://github.com/blgymtr/cardfall/releases/latest)

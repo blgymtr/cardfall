@@ -19,6 +19,47 @@ Mit QR-Code anmelden, Spiele „laufen“ lassen, Karten fallen sehen.
 
 </div>
 
+## Warum es das gibt
+
+Steam-Sammelkarten fallen nur, solange ein Spiel läuft, und ein Spiel braucht meist ein paar Stunden Spielzeit bis zur ersten Karte. Wer Karten aus einer großen Bibliothek sammeln will, muss daher viele Spiele lange „im Spiel“ halten. Ein Werkzeug dafür braucht Zugriff auf eine Steam-Sitzung, deshalb ist die wichtigste Frage, wie diese Sitzung angemeldet und gespeichert wird. Cardfall ist eine kleine, ruhige Umsetzung der Idee: Anmeldung per QR-Code statt Passwort, der Sitzungsschlüssel liegt in einem verschlüsselten Tresor, und es zeigt klar, was läuft und was gefallen ist.
+
+## Wofür es gut ist
+
+- **Spieler mit großen Bibliotheken**, die Sammelkarten wollen, ohne jedes Spiel von Hand zu starten.
+- **Alle, denen Kontosicherheit wichtig ist:** QR-Anmeldung, verschlüsselter Tresor, Auto-Sperre und keine Telemetrie.
+- **Alle, die Zahlen mögen:** Kartenverlauf, 14-Tage-Diagramm, Top-Spiele und geschätzter Marktwert.
+- **Rechner, die an bleiben:** Start mit Windows, Tray-Modus und automatische Aktualisierung der Abzeichen.
+- **Nicht-Englischsprachige:** die Oberfläche gibt es in sechs Sprachen.
+- **Entwickler**, die sehen wollen, wie eine gehärtete Electron-App aufgebaut ist (isolierte Oberfläche, strenge CSP, Netzwerk-Allowlist).
+
+## Screenshots
+
+![Anmeldebildschirm mit QR-Code](docs/screenshots/login.png)
+
+*QR-Anmeldung: den Code mit der Steam-App auf dem Handy scannen und bestätigen; das Passwort wird nie in Cardfall eingegeben.*
+
+![Statistikfenster mit 14-Tage-Diagramm](docs/screenshots/stats.png)
+
+*Das Statistikfenster: gefallene Karten, Laufzeit, ein 14-Tage-Diagramm und die Spiele mit den meisten Karten.*
+
+![Dialog mit Spielinfos](docs/screenshots/gameinfo.png)
+
+*Ein Klick auf ein Spiel zeigt seine Details und erlaubt, es sofort zu starten oder aus der Warteschlange auszublenden.*
+
+<sub>Alle Screenshots verwenden die eingebauten Demodaten und erfundene Spiele.</sub>
+
+## Wie es sich verbessern ließe
+
+Ideen für die Zukunft, keine Versprechen und kein Zeitplan:
+
+- **Weitere Plattformen:** der Tresor nutzt Windows DPAPI und es wird nur ein Windows-Installer gebaut; der Systemschlüsselbund unter macOS und Linux würde weitere Builds ermöglichen.
+- **Signierte Releases:** ein signierter Installer würde die SmartScreen-Warnung beim ersten Start vermeiden.
+- **UI- und End-to-End-Tests:** die Unit-Tests decken Tresor, Speicher, Engine, Abzeichen, Preise und Übersetzungen ab; Oberfläche und Steam-Anmeldung werden überwiegend von Hand im Demomodus geprüft.
+- **Statistik-Export:** Kartenverlauf und Statistiken als CSV oder JSON für eigene Auswertungen speichern.
+- **Benachrichtigungen:** eine optionale, rein lokale Desktop-Benachrichtigung, wenn eine Karte fällt.
+- **Barrierefreiheit:** eine Durchsicht von Tastaturbedienung, Screenreader-Beschriftungen und Kontrast, da die Oberfläche heute nur wenige ARIA-Attribute hat.
+- **Mehr Sprachen:** die Übersetzungen liegen in zwei Dateien, eine weitere Sprache bedeutet vor allem eine zusätzliche Textspalte.
+
 ## Download
 
 Lade den Installer aus dem [neuesten Release](https://github.com/blgymtr/cardfall/releases/latest) herunter

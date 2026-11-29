@@ -19,6 +19,47 @@ QR kodla giriş yap, oyunların "oynuyor" görünsün, kartların düşüşünü
 
 </div>
 
+## Neden var
+
+Steam koleksiyon kartları yalnızca bir oyun çalışırken düşer ve bir oyun genellikle ilk karttan önce birkaç saatlik oynama süresi ister. Büyük bir kütüphanedeki kartları toplamak bu yüzden çok sayıda oyunu uzun süre "oyunda" tutmak demektir. Bunu yapan her araç bir Steam oturumuna erişir; asıl soru bu oturumun nasıl açıldığı ve nasıl saklandığıdır. Cardfall fikrin küçük ve sakin bir uygulamasıdır: parola yerine QR kodla giriş yapar, oturum anahtarını şifreli bir kasada tutar ve neyin çalıştığını, neyin düştüğünü açıkça gösterir.
+
+## Ne işe yarar
+
+- **Büyük kütüphanesi olan oyuncular:** her oyunu elle başlatmadan kartlarını toplamak isteyenler.
+- **Hesap güvenliğine önem verenler:** QR ile giriş, şifreli kasa, otomatik kilit ve telemetri yok.
+- **Sayıları sevenler:** düşen kart geçmişi, 14 günlük grafik, en çok kart veren oyunlar ve tahmini Pazar değeri.
+- **Hep açık kalan bilgisayarlar:** Windows ile başlatma, tepsi kipi ve rozetlerin otomatik yenilenmesi.
+- **İngilizce bilmeyenler:** arayüz altı dilde.
+- **Geliştiriciler:** sertleştirilmiş bir Electron uygulamasının nasıl kurulduğunu görmek isteyenler (yalıtılmış arayüz, katı CSP, izin listeli ağ).
+
+## Ekran görüntüleri
+
+![QR ile giriş ekranı](docs/screenshots/login.png)
+
+*QR ile giriş: kodu telefondaki Steam uygulamasıyla tara ve onayla; parola Cardfall'a hiç yazılmaz.*
+
+![14 günlük grafikli istatistik penceresi](docs/screenshots/stats.png)
+
+*İstatistik penceresi: düşen kartlar, çalışma süresi, 14 günlük grafik ve en çok kart veren oyunlar.*
+
+![Oyun bilgisi penceresi](docs/screenshots/gameinfo.png)
+
+*Bir oyuna tıklayınca ayrıntıları görünür; hemen çalıştırabilir ya da sıradan gizleyebilirsin.*
+
+<sub>Tüm ekran görüntüleri yerleşik demo verilerini ve kurgusal oyunları kullanır.</sub>
+
+## Nasıl geliştirilebilir
+
+Gelecek için fikirler; söz ya da takvim değildir:
+
+- **Diğer platformlar:** kasa Windows DPAPI'ye dayanıyor ve yalnızca Windows yükleyicisi üretiliyor; macOS ve Linux'ta sistem anahtarlığını kullanmak yeni derlemelerin önünü açar.
+- **İmzalı sürümler:** yükleyiciyi imzalamak ilk çalıştırmadaki SmartScreen uyarısını kaldırır.
+- **Arayüz ve uçtan uca testler:** birim testleri kasa, depo, motor, rozetler, fiyatlar ve çevirileri kapsıyor; arayüz ve Steam girişi çoğunlukla demo kipiyle elle denetleniyor.
+- **İstatistikleri dışa aktarma:** düşen kart geçmişini ve istatistikleri kendi analizin için CSV ya da JSON olarak kaydetme.
+- **Bildirimler:** bir kart düştüğünde isteğe bağlı, tamamen yerel bir masaüstü bildirimi.
+- **Erişilebilirlik:** arayüzde bugün yalnızca birkaç ARIA özniteliği var; klavye ile gezinme, ekran okuyucu etiketleri ve kontrast gözden geçirilebilir.
+- **Daha fazla dil:** çeviriler iki dosyada duruyor; yeni bir dil eklemek çoğunlukla bir sütun daha metin sağlamak demek.
+
 ## İndir
 
 Kurulum dosyasını [son sürümden](https://github.com/blgymtr/cardfall/releases/latest) indir

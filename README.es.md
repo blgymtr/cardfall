@@ -19,6 +19,47 @@ Inicia sesión con un código QR, deja que tus juegos «jueguen» y mira cómo c
 
 </div>
 
+## Por qué existe
+
+Los cromos de Steam solo caen mientras un juego está en ejecución, y un juego suele necesitar un par de horas de partida antes del primer cromo. Reunir cromos de una biblioteca grande significa mantener muchos juegos «en partida» durante mucho tiempo. Una herramienta que hace esto necesita una sesión de Steam, así que la cuestión principal es cómo se inicia y se guarda esa sesión. Cardfall es una versión pequeña y tranquila de la idea: inicia sesión con un código QR en lugar de una contraseña, guarda la clave de sesión en una bóveda cifrada y muestra con claridad qué se está ejecutando y qué ha caído.
+
+## Para qué sirve
+
+- **Jugadores con bibliotecas grandes** que quieren sus cromos sin abrir cada juego a mano.
+- **Quien se preocupa por la seguridad de la cuenta:** inicio con QR, bóveda cifrada, bloqueo automático y sin telemetría.
+- **A quien le gustan los números:** historial de cromos, gráfico de 14 días, mejores juegos y valor estimado en el Mercado.
+- **Equipos que se quedan encendidos:** inicio con Windows, modo bandeja y actualización automática de las insignias.
+- **Quien no habla inglés:** la interfaz está disponible en seis idiomas.
+- **Desarrolladores** que quieran ver cómo se construye una aplicación Electron reforzada (interfaz aislada, CSP estricta, red en lista de permitidos).
+
+## Capturas de pantalla
+
+![Pantalla de inicio de sesión con QR](docs/screenshots/login.png)
+
+*Inicio con QR: escanea el código con la aplicación de Steam del móvil y aprueba; la contraseña nunca se escribe en Cardfall.*
+
+![Ventana de estadísticas con un gráfico de 14 días](docs/screenshots/stats.png)
+
+*La ventana de estadísticas: cromos caídos, tiempo en ejecución, un gráfico de 14 días y los juegos con más cromos.*
+
+![Ventana de información de un juego](docs/screenshots/gameinfo.png)
+
+*Al hacer clic en un juego se ven sus detalles y puedes ejecutarlo ya u ocultarlo de la cola.*
+
+<sub>Todas las capturas usan los datos de demostración integrados y juegos ficticios.</sub>
+
+## Cómo podría mejorar
+
+Ideas para el futuro, sin promesas ni calendario:
+
+- **Otras plataformas:** la bóveda usa Windows DPAPI y solo se genera un instalador de Windows; usar el llavero del sistema en macOS y Linux abriría la puerta a más versiones.
+- **Versiones firmadas:** firmar el instalador eliminaría el aviso de SmartScreen en el primer arranque.
+- **Pruebas de interfaz y de extremo a extremo:** las pruebas unitarias cubren la bóveda, el almacenamiento, el motor, las insignias, los precios y las traducciones; la interfaz y el inicio de sesión de Steam se comprueban sobre todo a mano con el modo demo.
+- **Exportar estadísticas:** guardar el historial de cromos y las estadísticas como CSV o JSON para tus propios análisis.
+- **Notificaciones:** una notificación de escritorio opcional y puramente local cuando cae un cromo.
+- **Accesibilidad:** una revisión de la navegación con teclado, las etiquetas para lectores de pantalla y el contraste, ya que hoy la interfaz tiene pocos atributos ARIA.
+- **Más idiomas:** las traducciones están en dos archivos, así que añadir un idioma consiste sobre todo en aportar una columna más de texto.
+
 ## Descarga
 
 Descarga el instalador de la [última versión](https://github.com/blgymtr/cardfall/releases/latest)
